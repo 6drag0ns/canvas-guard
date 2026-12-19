@@ -1,0 +1,24 @@
+{
+  "@context": "http://iiif.io/api/presentation/2/context.json",
+  "@id": "https://archive.example/manifest",
+  "@type": "sc:Manifest",
+  "sequences": [
+    {
+      "@type": "sc:Sequence",
+      "canvases": [
+        {
+          "@id": "https://archive.example/canvas/a",
+          "@type": "sc:Canvas",
+          "width": 800,
+          "height": 1200
+        },
+        {
+          "@id": "https://archive.example/canvas/b",
+          "@type": "sc:Canvas",
+          "width": 800,
+          "height": 1200
+        }
+      ]
+    }
+  ]
+}

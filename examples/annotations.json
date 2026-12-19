@@ -1,0 +1,22 @@
+{
+  "id": "https://archive.example/annotations",
+  "type": "AnnotationPage",
+  "items": [
+    {
+      "id": "https://archive.example/annotation/1",
+      "type": "Annotation",
+      "target": {
+        "type": "SpecificResource",
+        "source": "https://archive.example/canvas/b",
+        "selector": {
+          "type": "FragmentSelector",
+          "value": "xywh=20,30,40,60"
+        }
+      },
+      "body": {
+        "type": "TextualBody",
+        "value": "Synthetic handwritten margin note"
+      }
+    }
+  ]
+}

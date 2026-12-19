@@ -1,0 +1,3 @@
+Canvases: 2 → 2; external pages reviewed: 1
+ERROR annotation_target_lost: page="examples/annotations.json", position=1, canvas="https://archive.example/canvas/b", annotation="https://archive.example/annotation/1"
+ERROR canvas_id_missing: canvas="https://archive.example/canvas/b"

@@ -1,0 +1,41 @@
+{
+  "@context": "http://iiif.io/api/presentation/3/context.json",
+  "id": "https://archive.example/manifest",
+  "type": "Manifest",
+  "label": {
+    "en": [
+      "Synthetic reading room ledger"
+    ]
+  },
+  "items": [
+    {
+      "id": "https://archive.example/canvas/page",
+      "type": "Canvas",
+      "label": {
+        "en": [
+          "Page 1"
+        ]
+      },
+      "width": 100,
+      "height": 100,
+      "items": []
+    }
+  ],
+  "structures": [
+    {
+      "id": "https://archive.example/range/contents",
+      "type": "Range",
+      "label": {
+        "en": [
+          "Chapter 1"
+        ]
+      },
+      "items": [
+        {
+          "id": "https://archive.example/canvas/page",
+          "type": "Canvas"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "@context": "http://iiif.io/api/presentation/3/context.json",
+  "id": "https://archive.example/manifest",
+  "type": "Manifest",
+  "items": [
+    {
+      "id": "https://archive.example/canvas/a",
+      "type": "Canvas",
+      "width": 800,
+      "height": 1200
+    },
+    {
+      "id": "https://archive.example/canvas/b-v2",
+      "type": "Canvas",
+      "width": 800,
+      "height": 1200
+    }
+  ]
+}
