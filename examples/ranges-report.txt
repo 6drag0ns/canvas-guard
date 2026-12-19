@@ -1,0 +1,2 @@
+Canvases: 1 → 1; external pages reviewed: 0
+REVIEW range_canvas_link_lost: range="https://archive.example/range/contents", canvas="https://archive.example/canvas/page"
