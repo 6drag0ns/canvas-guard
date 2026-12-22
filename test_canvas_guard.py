@@ -58,6 +58,51 @@ class AuditTests(unittest.TestCase):
                 {"id": "https://archive.example/external", "type": "Canvas"}]}]
         self.assertEqual([x["code"] for x in audit(self.fixed, self.broken)["findings"]],
                          ["canvas_id_missing"])
+    def test_local_opening_canvas_changed(self):
+        old = load("examples/opening-before.json")
+        new = load("examples/opening-after.json")
+        blank, content = (item["id"] for item in new["items"])
+        finding = {"severity": "review", "code": "opening_canvas_changed",
+                   "before": content, "after": blank}
+        self.assertEqual(audit(old, new)["findings"], [finding])
+        new["start"] = {"id": blank, "type": "Canvas"}
+        self.assertEqual(audit(old, new)["findings"], [finding])
+        new["start"]["id"] = content
+        self.assertEqual(audit(old, new)["findings"], [])
+        del old["sequences"][0]["startCanvas"]
+        self.assertEqual(audit(old, new)["findings"], [{**finding, "before": blank, "after": content}])
+        new["start"]["id"] = blank
+        self.assertEqual(audit(old, new)["findings"], [])
+
+    def test_unsupported_opening_canvas_not_guessed(self):
+        old = load("examples/opening-before.json")
+        new = load("examples/opening-after.json")
+        blank = new["items"][0]["id"]
+        for unsupported in (
+            {"type": "SpecificResource", "source": {"id": blank, "type": "Canvas"},
+             "selector": {"type": "PointSelector", "t": 1}},
+            {"id": blank, "type": "Range"},
+            {"id": blank + "#t=1", "type": "Canvas"},
+            {"id": "https://archive.example/other", "type": "Canvas"},
+            {"id": [], "type": "Canvas"},
+            None,
+        ):
+            with self.subTest(unsupported=unsupported):
+                new["start"] = unsupported
+                self.assertEqual(audit(old, new)["findings"], [])
+        del new["start"]
+        old["sequences"][0]["startCanvas"] += "#t=1"
+        self.assertEqual(audit(old, new)["findings"], [])
+
+    def test_opening_canvas_cli_policy(self):
+        for flags, code in (([], 0), (["--strict"], 1)):
+            p = subprocess.run(
+                [sys.executable, "canvas_guard.py", "examples/opening-before.json",
+                 "examples/opening-after.json", "--json", *flags],
+                capture_output=True, text=True)
+            self.assertEqual(p.returncode, code, (p.stdout, p.stderr))
+            self.assertIn('"code": "opening_canvas_changed"', p.stdout)
+
     def test_cli_exit_codes(self):
         for name, code in [('after',1),('fixed',0),('unknown',2)]:
             p = subprocess.run([sys.executable,"canvas_guard.py","examples/before.json",f"examples/{name}.json",

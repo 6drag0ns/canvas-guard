@@ -72,6 +72,24 @@ def range_links(manifest, known_canvases):
                     found.update(key for key in target_ids(member) if key in known_canvases)
     return by_range
 
+def opening_canvas(manifest, known_canvases):
+    """Return (canvas ID, explicit) or (None, True) for an unsupported start."""
+    if manifest.get("type", manifest.get("@type")) == "Manifest":
+        owner, field = manifest, "start"
+    else:
+        # canvases() already required a single sequence.
+        owner, field = objects(manifest.get("sequences"))[0], "startCanvas"
+    if field not in owner:
+        return next(iter(known_canvases)), False
+    value = owner[field]
+    if field == "start":
+        if not isinstance(value, dict) or value.get("type") != "Canvas" or "selector" in value:
+            return None, True
+        value = value.get("id")
+    if not isinstance(value, str) or "#" in value or value not in known_canvases:
+        return None, True
+    return value, True
+
 def audit(before, after, pages=()):
     old, new = canvases(before), canvases(after)
     findings = []
@@ -84,6 +102,11 @@ def audit(before, after, pages=()):
         add("error", "canvas_id_missing", canvas=key)
     if [k for k in old if k in new] != [k for k in new if k in old]:
         add("review", "retained_canvases_reordered")
+    old_open, old_explicit = opening_canvas(before, old)
+    new_open, new_explicit = opening_canvas(after, new)
+    if ((old_explicit or new_explicit) and old_open is not None
+            and new_open is not None and old_open != new_open):
+        add("review", "opening_canvas_changed", before=old_open, after=new_open)
     old_ranges, new_ranges = range_links(before, old), range_links(after, new)
     for rid, links in old_ranges.items():
         for key in sorted(links - new_ranges.get(rid, set())):
