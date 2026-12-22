@@ -1,0 +1,24 @@
+{
+  "@context": "http://iiif.io/api/presentation/3/context.json",
+  "id": "https://archive.example/iiif/book",
+  "type": "Manifest",
+  "label": {
+    "en": [
+      "Synthetic book"
+    ]
+  },
+  "items": [
+    {
+      "id": "https://archive.example/iiif/book/blank",
+      "type": "Canvas",
+      "width": 600,
+      "height": 800
+    },
+    {
+      "id": "https://archive.example/iiif/book/content",
+      "type": "Canvas",
+      "width": 600,
+      "height": 800
+    }
+  ]
+}

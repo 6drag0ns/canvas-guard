@@ -1,0 +1,27 @@
+{
+  "@context": "http://iiif.io/api/presentation/2/context.json",
+  "@id": "https://archive.example/iiif/book",
+  "@type": "sc:Manifest",
+  "label": "Synthetic book",
+  "sequences": [
+    {
+      "@id": "https://archive.example/iiif/book/sequence",
+      "@type": "sc:Sequence",
+      "startCanvas": "https://archive.example/iiif/book/content",
+      "canvases": [
+        {
+          "@id": "https://archive.example/iiif/book/blank",
+          "@type": "sc:Canvas",
+          "width": 600,
+          "height": 800
+        },
+        {
+          "@id": "https://archive.example/iiif/book/content",
+          "@type": "sc:Canvas",
+          "width": 600,
+          "height": 800
+        }
+      ]
+    }
+  ]
+}
